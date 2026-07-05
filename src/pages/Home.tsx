@@ -27,7 +27,7 @@ export default function Home() {
 
       const maxWidth = Math.min(window.innerWidth - 32, 800);
       const maxHeight = Math.min(
-        window.innerHeight - (mobile ? (landscape ? 40 : 200) : 180),
+        window.innerHeight - (mobile ? (landscape ? 20 : 240) : 180),
         500
       );
       const scaleX = maxWidth / DEFAULT_GAME_CONFIG.canvasWidth;
@@ -262,12 +262,28 @@ export default function Home() {
               )}
 
               {isMobile && (
-                <p
-                  className="text-gray-400 text-xs mt-2 text-center px-4"
-                  style={{ fontFamily: '"Courier New", monospace' }}
-                >
-                  横屏双人对战 · 左侧P1 右侧P2
-                </p>
+                <div className="mt-4 text-center px-4 space-y-2">
+                  <p
+                    className="text-cyan-400 text-sm"
+                    style={{ fontFamily: '"Courier New", monospace' }}
+                  >
+                    📱 横屏双人对战
+                  </p>
+                  <div className="flex gap-6 justify-center text-xs text-gray-400" style={{ fontFamily: '"Courier New", monospace' }}>
+                    <div className="text-left">
+                      <p className="text-orange-400 mb-1">P1 左侧</p>
+                      <p>◀ ▶ 移动</p>
+                      <p>▲ 跳跃</p>
+                      <p>ATK 攻击 · DEF 防御</p>
+                    </div>
+                    <div className="text-left">
+                      <p className="text-cyan-400 mb-1">P2 右侧</p>
+                      <p>◀ ▶ 移动</p>
+                      <p>▲ 跳跃</p>
+                      <p>ATK 攻击 · DEF 防御</p>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           )}

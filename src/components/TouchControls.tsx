@@ -77,10 +77,12 @@ export function TouchControls({ player, onInputChange, onActionPress, side }: To
   }, [onInputChange]);
 
   const btnBase =
-    'flex items-center justify-center select-none touch-none active:scale-95 transition-transform';
+    'flex items-center justify-center select-none touch-none active:scale-90 transition-transform';
 
-  const dpadBtn = `${btnBase} w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 bg-gray-800/80 backdrop-blur-sm`;
-  const actionBtn = `${btnBase} w-14 h-14 md:w-16 md:h-16 rounded-full border-2 bg-gray-800/80 backdrop-blur-sm font-bold text-sm`;
+  const dpadBtn = `${btnBase} w-14 h-14 sm:w-16 sm:h-16 md:w-14 md:h-14 rounded-lg border-2 bg-gray-800/70 backdrop-blur-sm`;
+  const actionBtn = `${btnBase} w-16 h-16 sm:w-20 sm:h-20 md:w-16 md:h-16 rounded-full border-2 bg-gray-800/70 backdrop-blur-sm font-bold text-sm sm:text-base`;
+
+  const smallDpadBtn = `${btnBase} w-11 h-11 sm:w-12 sm:h-12 md:w-12 md:h-12 rounded-lg border-2 bg-gray-800/70 backdrop-blur-sm text-xs`;
 
   const playerColor =
     player === 1
@@ -89,82 +91,86 @@ export function TouchControls({ player, onInputChange, onActionPress, side }: To
 
   const shadowClass = 'shadow-lg';
 
+  const Dpad = (
+    <div className="flex flex-col items-center gap-1">
+      <button
+        className={`${dpadBtn} ${playerColor} ${shadowClass}`}
+        onTouchStart={(e) => handleTouchStart(e, 'up', true)}
+        onTouchEnd={(e) => handleTouchEnd(e, 'up')}
+        onMouseDown={() => handleMouseDown('up', true)}
+        onMouseUp={() => handleMouseUp('up')}
+        onMouseLeave={() => handleMouseUp('up')}
+      >
+        ▲
+      </button>
+      <div className="flex gap-1">
+        <button
+          className={`${dpadBtn} ${playerColor} ${shadowClass}`}
+          onTouchStart={(e) => handleTouchStart(e, 'left')}
+          onTouchEnd={(e) => handleTouchEnd(e, 'left')}
+          onMouseDown={() => handleMouseDown('left')}
+          onMouseUp={() => handleMouseUp('left')}
+          onMouseLeave={() => handleMouseUp('left')}
+        >
+          ◀
+        </button>
+        <button
+          className={`${dpadBtn} ${playerColor} ${shadowClass}`}
+          onTouchStart={(e) => handleTouchStart(e, 'right')}
+          onTouchEnd={(e) => handleTouchEnd(e, 'right')}
+          onMouseDown={() => handleMouseDown('right')}
+          onMouseUp={() => handleMouseUp('right')}
+          onMouseLeave={() => handleMouseUp('right')}
+        >
+          ▶
+        </button>
+      </div>
+    </div>
+  );
+
+  const ActionButtons = (
+    <div className="flex flex-col items-center gap-2">
+      <div className="flex gap-2">
+        <button
+          className={`${smallDpadBtn} ${playerColor} ${shadowClass}`}
+          onTouchStart={(e) => handleTouchStart(e, 'defend')}
+          onTouchEnd={(e) => handleTouchEnd(e, 'defend')}
+          onMouseDown={() => handleMouseDown('defend')}
+          onMouseUp={() => handleMouseUp('defend')}
+          onMouseLeave={() => handleMouseUp('defend')}
+          style={{ fontFamily: '"Courier New", monospace' }}
+        >
+          DEF
+        </button>
+        <button
+          className={`${actionBtn} ${playerColor} ${shadowClass}`}
+          onTouchStart={(e) => handleTouchStart(e, 'attack', true)}
+          onTouchEnd={(e) => handleTouchEnd(e, 'attack')}
+          onMouseDown={() => handleMouseDown('attack', true)}
+          onMouseUp={() => handleMouseUp('attack')}
+          onMouseLeave={() => handleMouseUp('attack')}
+          style={{ fontFamily: '"Courier New", monospace' }}
+        >
+          ATK
+        </button>
+      </div>
+    </div>
+  );
+
   return (
     <div
-      className={`absolute bottom-2 ${side === 'left' ? 'left-2' : 'right-2'} z-20`}
+      className={`absolute bottom-3 ${side === 'left' ? 'left-3' : 'right-3'} z-20 flex gap-2 items-end`}
     >
       {side === 'left' ? (
-        <div className="flex flex-col items-center gap-1">
-          <button
-            className={`${dpadBtn} ${playerColor} ${shadowClass}`}
-            onTouchStart={(e) => handleTouchStart(e, 'up', true)}
-            onTouchEnd={(e) => handleTouchEnd(e, 'up')}
-            onMouseDown={() => handleMouseDown('up', true)}
-            onMouseUp={() => handleMouseUp('up')}
-            onMouseLeave={() => handleMouseUp('up')}
-          >
-            ▲
-          </button>
-          <div className="flex gap-1">
-            <button
-              className={`${dpadBtn} ${playerColor} ${shadowClass}`}
-              onTouchStart={(e) => handleTouchStart(e, 'left')}
-              onTouchEnd={(e) => handleTouchEnd(e, 'left')}
-              onMouseDown={() => handleMouseDown('left')}
-              onMouseUp={() => handleMouseUp('left')}
-              onMouseLeave={() => handleMouseUp('left')}
-            >
-              ◀
-            </button>
-            <button
-              className={`${dpadBtn} ${playerColor} ${shadowClass}`}
-              onTouchStart={(e) => handleTouchStart(e, 'right')}
-              onTouchEnd={(e) => handleTouchEnd(e, 'right')}
-              onMouseDown={() => handleMouseDown('right')}
-              onMouseUp={() => handleMouseUp('right')}
-              onMouseLeave={() => handleMouseUp('right')}
-            >
-              ▶
-            </button>
-          </div>
-        </div>
+        <>
+          {Dpad}
+          {ActionButtons}
+        </>
       ) : (
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex gap-2">
-            <button
-              className={`${actionBtn} ${playerColor} ${shadowClass}`}
-              onTouchStart={(e) => handleTouchStart(e, 'defend')}
-              onTouchEnd={(e) => handleTouchEnd(e, 'defend')}
-              onMouseDown={() => handleMouseDown('defend')}
-              onMouseUp={() => handleMouseUp('defend')}
-              onMouseLeave={() => handleMouseUp('defend')}
-              style={{ fontFamily: '"Courier New", monospace' }}
-            >
-              DEF
-            </button>
-            <button
-              className={`${actionBtn} ${playerColor} ${shadowClass} text-base`}
-              onTouchStart={(e) => handleTouchStart(e, 'attack', true)}
-              onTouchEnd={(e) => handleTouchEnd(e, 'attack')}
-              onMouseDown={() => handleMouseDown('attack', true)}
-              onMouseUp={() => handleMouseUp('attack')}
-              onMouseLeave={() => handleMouseUp('attack')}
-              style={{ fontFamily: '"Courier New", monospace' }}
-            >
-              ATK
-            </button>
-          </div>
-          <button
-            className={`${dpadBtn} ${playerColor} ${shadowClass}`}
-            onTouchStart={(e) => handleTouchStart(e, 'up', true)}
-            onTouchEnd={(e) => handleTouchEnd(e, 'up')}
-            onMouseDown={() => handleMouseDown('up', true)}
-            onMouseUp={() => handleMouseUp('up')}
-            onMouseLeave={() => handleMouseUp('up')}
-          >
-            ▲
-          </button>
-        </div>
+        <>
+          {ActionButtons}
+          {Dpad}
+        </>
       )}
     </div>
   );
